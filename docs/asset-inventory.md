@@ -7,7 +7,7 @@
 | 层 | 目录 | 内容 | 版本 | 复用边界 |
 |---|---|---|---|---|
 | 代码 | `assets/01-code` | 四层 Java 骨架：10 个 Java 文件（presentation 3、application 4、domain 2、infrastructure 1）＋ README 索引；分层单向依赖 | v1.0 | 替换 `com.locker` 包名/模块/字段；保留分层方向与 Controller→application 约束；不含生产级容器与数据库实现 |
-| 契约 | `assets/02-oas` | 3 份 OAS 3.0.3：order.yaml（2 operations）、cell.yaml（2）、notification.yaml（1）＋ README；统一 Error schema、tags.x-mod-id、operation.x-api-id | v1.0 | 替换路径/字段/错误码/服务器 URL；payment/log/user 图形接口未提供 OAS（见限制）；新增字段必须 optional |
+| 契约 | `assets/02-oas` | 3 份 OAS 3.0.3：order.yaml（2 operations）、cell.yaml（2）、notification.yaml（1）＋ README；统一 Error schema、tags.x-mod-id、operation.x-api-id | v1.0 | 替换路径/字段/错误码/服务器 URL；仅对外核心服务提供 OAS，payment/log/user 内部接口在 graph.json 标记 exposure=internal（不要求 OAS）；新增字段必须 optional |
 | 图谱 | `assets/03-kg` | `graph.json`：24 节点（6 Component、8 Interface、10 Constraint）/23 边；belongs_to/depends_on/subscribes/constrains 关系＋ README | kg-1.0 | 替换 CMP-/IF-/C- 编号、scope、路径、rtm；需与 DTS 边保持一致 |
 | 技能 | `assets/04-skills` | 4 个技能：completeness-check、correctness-check、consistency-check、effectiveness-check；每个含 SKILL.md（frontmatter + 输入/步骤/输出/判定 + 参数化 + 失败保护）＋ README | v1.0 | 替换参数化路径/模块前缀/需求正则/包名；保留统一 JSON 输出协议与 blockers 失败保护 |
 | 提示词 | `assets/05-prompts` | 4 个模板：01-tlcd.md、02-oas.md、03-generate.md、04-tune.md＋ README（参数化表） | v1.0 | 替换项目名/服务名/路径/模块变量；不得保留 locker/order 示例值 |

@@ -89,8 +89,8 @@
     },
     {
       "path": "assets/03-kg/graph.json",
-      "sha256": "39d881e2f7659f95ab253320067788b1a898405375fd9399846e634299c0c22b",
-      "bytes": 12201
+      "sha256": "d6f0b99129160544745547bc30c58bec6f7565ef91933768c20b57794698a47c",
+      "bytes": 12190
     },
     {
       "path": "assets/04-skills/README.md",
@@ -99,8 +99,8 @@
     },
     {
       "path": "assets/04-skills/completeness-check/SKILL.md",
-      "sha256": "1b4ca06528b738e4ff2990598fbd93e556243add32372d9d79a252f781ce5da3",
-      "bytes": 6320
+      "sha256": "225ca7d24c7f00fe8a5022aa4ee4c9671751852e8efd9526d5f577d7d096aa76",
+      "bytes": 6587
     },
     {
       "path": "assets/04-skills/consistency-check/SKILL.md",
@@ -159,8 +159,8 @@
     },
     {
       "path": "docs/asset-inventory.md",
-      "sha256": "e6e22e2a77546fc8b26b242237351383ade0ed52810937500cc8f7ab9bf7b73f",
-      "bytes": 3336
+      "sha256": "5a34f69dcb8e4307e720e1b3233d340ae3fdeb1aaa2f57b7e055fb739e40e7d5",
+      "bytes": 3400
     },
     {
       "path": "docs/baseline/ASD_rules.csv",
@@ -184,8 +184,8 @@
     },
     {
       "path": "docs/baseline/SRS.md",
-      "sha256": "db0cb67257976081c5276dae97131ae442f8ab4d3d5c6614498ad9c670c7bac4",
-      "bytes": 4535
+      "sha256": "9e310a1018388a5456131fae1e845125f935da25cc701b86ad837fb686a37fd1",
+      "bytes": 5406
     },
     {
       "path": "docs/ci-flow.md",
@@ -194,18 +194,18 @@
     },
     {
       "path": "docs/reuse-guide.md",
-      "sha256": "823ea43490c8cdf68c03c4777b3c8b14020287589f6dedb3666c4216c0efdeba",
-      "bytes": 15251
+      "sha256": "4cc78229c1766b4aa59d52cc4d9e4d5800ef993b517095df34d6cac63962b661",
+      "bytes": 15671
     },
     {
       "path": "docs/reuse-walkthrough.md",
-      "sha256": "845375d190a04734c4f348eae69646cc62cb1ed6fe68cbefa9ca231aec6dae6d",
-      "bytes": 3053
+      "sha256": "e0a5218c224e93448315812034237ea86ada96a3f7d3ef417100b209411a4069",
+      "bytes": 3150
     },
     {
       "path": "docs/self-assessment.md",
-      "sha256": "1551789f00675dfefa11bdc7239f9a4ea81948c0d2787ac2494553278c280197",
-      "bytes": 8110
+      "sha256": "35e540e4eb4976adb1b3c04234afb31884218594f63d6ec50b5e3bce91384aca",
+      "bytes": 8409
     },
     {
       "path": "docs/tlcd/constraints.csv",

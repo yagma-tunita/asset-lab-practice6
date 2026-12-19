@@ -19,7 +19,7 @@
 - `tools/check_skills.py assets/04-skills`：4 技能，0 错误、0 警告
 - `tools/check_contracts.py assets/02-oas`：3 份，0 错误
 - `tools/check_layers.py assets/01-code/src/main/java com.locker`：10 个 Java 文件，0 错误
-- 四技能 JSON：`reports/gate.json` 汇总 `blockers=0, major=0, minor=3`（Minor 为 FR-002/FR-007/FR-009 的 OAS 覆盖边界说明，不阻断）
+- 四技能 JSON：`reports/gate.json` 汇总 `blockers=0, major=0, minor=0, findings=0`（OAS 内部接口按 exposure=internal 边界处理）
 - `tools/check_gate.py reports/gate.json`：退出码 0
 - `tools/check_assets.py .`：0 错误、0 警告、自评分 100
 - 注入缺陷测试：见 `reports/injection-test.md`（DTS 删边→Major；金额规则模糊化→Blocker=1，check_gate 退出 1；恢复后 0）
@@ -43,5 +43,5 @@
 ## 已知限制
 
 - 已在本机安装 dsh 0.3.0-rc.4 并通过本地 API Key（不写入仓库）实际运行 `dsh --profile headless` 与 `ci/verify.sh`，退出码均为 0；GitHub Actions Runner 未实际触发，workflow 需配置 `DEEPSEEK_API_KEY` Secret 后触发一次。
-- OAS 仅覆盖 order/cell/notification 三份核心契约；payment/log/user 接口已在图谱/RTM 登记但未提供 OAS（见复用指南第 4.2/7 节），产生 3 条非阻断 Minor。
+- OAS 仅覆盖 order/cell/notification 三份对外核心契约；payment/log/user 内部接口已在图谱/RTM 登记并在 graph.json 标记 exposure=internal（见复用指南第 4.2/7 节），不产生 finding；若需对外暴露须补 OAS 并改 exposure=external。
 - 代码为四层骨架，不含生产级 Spring/DB/网关实现；Release 为本地演练，未推送公共仓库。

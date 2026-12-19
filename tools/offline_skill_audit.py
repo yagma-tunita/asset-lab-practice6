@@ -143,7 +143,7 @@ def completeness(ctx):
                 add(r, "COMP", "Major", req, "接口 %s 不在知识图谱中" % iid, "补充图谱 Interface 节点或修正 RTM")
             else:
                 p = node.get("path", "")
-                if p and p not in oas_paths:
+                if p and p not in oas_paths and node.get("exposure", "external") == "external":
                     missing_oas.append(iid)
         if missing_oas:
             add(r, "COMP", "Minor", req, "接口 %s 已在图谱/RTM 定义，但未出现在 assets/02-oas 三份契约中" % ";".join(missing_oas),

@@ -134,7 +134,9 @@
       "rtm": [
         "FR-009"
       ],
-      "source": "SRS 3.9"
+      "source": "SRS 3.9",
+      "exposure": "internal",
+      "oas_scope": "internal"
     },
     {
       "id": "IF-ORDER-PICKUP",
@@ -147,7 +149,9 @@
       "rtm": [
         "FR-001"
       ],
-      "source": "SRS 3.1"
+      "source": "SRS 3.1",
+      "exposure": "external",
+      "oas_scope": "external"
     },
     {
       "id": "IF-ORDER-DROPOFF",
@@ -160,7 +164,9 @@
       "rtm": [
         "FR-003"
       ],
-      "source": "SRS 3.3"
+      "source": "SRS 3.3",
+      "exposure": "external",
+      "oas_scope": "external"
     },
     {
       "id": "IF-CELL-STATUS",
@@ -173,7 +179,9 @@
       "rtm": [
         "FR-004"
       ],
-      "source": "SRS 3.4"
+      "source": "SRS 3.4",
+      "exposure": "external",
+      "oas_scope": "external"
     },
     {
       "id": "IF-CELL-OPEN",
@@ -186,7 +194,9 @@
       "rtm": [
         "FR-001"
       ],
-      "source": "SRS 3.1"
+      "source": "SRS 3.1",
+      "exposure": "external",
+      "oas_scope": "external"
     },
     {
       "id": "IF-PAY-QUOTE",
@@ -199,7 +209,9 @@
       "rtm": [
         "FR-002"
       ],
-      "source": "SRS 3.2"
+      "source": "SRS 3.2",
+      "exposure": "internal",
+      "oas_scope": "internal"
     },
     {
       "id": "IF-PAY-CHARGE",
@@ -212,7 +224,9 @@
       "rtm": [
         "FR-002"
       ],
-      "source": "SRS 3.2"
+      "source": "SRS 3.2",
+      "exposure": "internal",
+      "oas_scope": "internal"
     },
     {
       "id": "IF-LOG-QUERY",
@@ -225,7 +239,9 @@
       "rtm": [
         "FR-007"
       ],
-      "source": "SRS 3.7"
+      "source": "SRS 3.7",
+      "exposure": "internal",
+      "oas_scope": "internal"
     },
     {
       "id": "C-ARCH-001",

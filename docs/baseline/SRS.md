@@ -103,3 +103,18 @@
 ## 6 追溯与变更
 
 本 SRS 的 FR/NFR/BR 编号通过 `docs/baseline/RTM.csv` 与 MDS、ASD、DTS、OAS、知识图谱及四层代码建立追溯。任何新增或修改需求必须同步更新 RTM、MDS、ASD、知识图谱与 OAS，再重新运行门禁。
+
+
+## 7 接口暴露范围（OAS 边界）
+
+本资产包的对外 OAS 契约范围为三个核心服务接口：
+- OrderService：IF-ORDER-PICKUP、IF-ORDER-DROPOFF（`assets/02-oas/order.yaml`）
+- CellService：IF-CELL-STATUS、IF-CELL-OPEN（`assets/02-oas/cell.yaml`）
+- NotificationService：`/api/notification/v1/send`（`assets/02-oas/notification.yaml`）
+
+以下接口属于内部接口，已在知识图谱与 RTM 中登记，但在 `graph.json` 中标记为 `exposure=internal`，不要求提供独立的 OAS 契约：
+- IF-PAY-QUOTE、IF-PAY-CHARGE（支付模块内部接口）
+- IF-LOG-QUERY（日志模块内部接口）
+- IF-USER-AUTH（用户认证内部接口）
+
+若新项目需要对外暴露上述内部接口，应在 `assets/02-oas/` 补充对应契约，并将 `graph.json` 中对应接口的 `exposure` 改为 `external` 后重新运行门禁。

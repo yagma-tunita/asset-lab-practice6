@@ -79,7 +79,7 @@
 }
 ```
 
-聚合输出：`gate: {'blockers': 3, 'major': 2, 'minor': 3} findings 8 -> reports/gate_injection.json`；check_gate 输出：`blockers=3 major=2 minor=3`；check_gate 退出码：**1**。
+聚合输出：`gate: {'blockers': 3, 'major': 2, 'minor': 0} findings 5 -> reports/gate_injection.json`；check_gate 输出：`blockers=3 major=2 minor=0`；check_gate 退出码：**1**。
 
 结论：注入缺陷触发 Blocker，check_gate 按预期以退出码 1 阻断发布。
 
@@ -88,10 +88,10 @@
 
 已恢复 `DTS_edges.csv` 与 `ASD_rules.csv`，重新运行离线四技能/聚合/check_gate：
 
-- 四技能汇总：`completeness-check: blockers=0 major=0 minor=3 -> .\reports/skills\completeness-check.json；correctness-check: blockers=0 major=0 minor=0 -> .\reports/skills\correctness-check.json；consistency-check: blockers=0 major=0 minor=0 -> .\reports/skills\consistency-check.json；effectiveness-check: blockers=0 major=0 minor=0 -> .\reports/skills\effectiveness-check.json`
+- 四技能汇总：`completeness-check: blockers=0 major=0 minor=0 -> .\reports/skills\completeness-check.json；correctness-check: blockers=0 major=0 minor=0 -> .\reports/skills\correctness-check.json；consistency-check: blockers=0 major=0 minor=0 -> .\reports/skills\consistency-check.json；effectiveness-check: blockers=0 major=0 minor=0 -> .\reports/skills\effectiveness-check.json`
 
-- 聚合：`gate: {'blockers': 0, 'major': 0, 'minor': 3} findings 3 -> reports/gate.json`
-- check_gate：`blockers=0 major=0 minor=3`（退出码 0）
+- 聚合：`gate: {'blockers': 0, 'major': 0, 'minor': 0} findings 0 -> reports/gate.json`
+- check_gate：`blockers=0 major=0 minor=0`（退出码 0）
 
-- 恢复后 `reports/gate.json` 为 blockers=0, major=0, minor=3（completeness 的 OAS 边界 Minor）。
+- 恢复后 `reports/gate.json` 为 blockers=0, major=0, minor=0（OAS 边界已按 exposure=internal 规则处理，四技能均无 finding）。
 

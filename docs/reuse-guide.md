@@ -84,7 +84,7 @@
 - **示例占位逻辑**：`OrderServiceImpl` 中的 `"user"`、`"pickup success"`、内存仓库 `InMemoryLockerRepository` 仅演示分层，不得直接当生产实现；
 - **示例地址/密钥**：OAS `servers` 的 `https://api.example.com`、`externalDocs` 的示例 URL 必须替换；仓库中禁止出现真实密钥、Token、个人信息与绝对路径；
 - **安全/金额类约束不可删减**：若新项目涉及金额、权限、日志审计，必须保留等价的 C-ARCH/C-MOD 约束并给出 check_method；
-- **OAS 边界**：本包只提供 order/cell/notification 三份 OAS；支付接口 IF-PAY-QUOTE/IF-PAY-CHARGE、日志接口 IF-LOG-QUERY、用户认证接口 IF-USER-AUTH 目前在图谱/RTM 中登记但未提供 OAS 契约，若新项目需要对外暴露这些 API，必须补充对应 OAS（如 `payment.yaml`、`log.yaml`）并重新运行门禁。
+- **OAS 边界**：本包只对三个对外核心服务提供 OAS（order/cell/notification）；支付接口 IF-PAY-QUOTE/IF-PAY-CHARGE、日志接口 IF-LOG-QUERY、用户认证接口 IF-USER-AUTH 属于内部接口，已在知识图谱/RTM 中登记并在 `graph.json` 标记 `exposure=internal`，completeness-check 不对其要求 OAS、不产生 finding。若新项目需要对外暴露这些 API，必须补充对应 OAS（如 `payment.yaml`、`log.yaml`），并将 graph.json 对应接口改为 `exposure=external` 后重新运行门禁。
 
 ### 4.3 参数化后的自检
 
@@ -116,7 +116,7 @@ rg -n "locker|OrderService|CellService|NotificationService|快递柜|/api/order"
 1. 四个技能是提示词封装 + 离线审计器的规则复核，不是形式化证明；不能覆盖未定义的检查项、自然语言歧义与运行时行为。
 2. `tools/offline_skill_audit.py` 是本地确定性规则副本（用于注入测试与无 DSH 时 fallback）；本轮已安装 dsh 0.3.0-rc.4 并用本地 API Key 实际运行 headless 与 `ci/verify.sh`，结果与离线复核一致；真实 CI 仍以 DSH headless 运行 SKILL.md 为准，两者判定口径需随 SKILL.md 变更同步维护。
 3. 代码资产是四层参考骨架，不含 Spring Boot 启动类、数据库迁移、事务、真实支付/短信网关与安全加固；生产复用必须补齐实现、单元/集成测试与安全评审。
-4. OAS 仅覆盖 order/cell/notification 三个核心服务；payment/log/user 图形接口未提供 OAS，属于已知边界，已在 completeness-check 的 Minor finding 与第 4.2 节说明；若需对外服务必须补充契约。
+4. OAS 仅覆盖 order/cell/notification 三个对外核心服务；payment/log/user 内部接口已通过 `graph.json` 的 `exposure=internal` 明确为非对外契约边界，completeness-check 按 exposure 判定后不产生 finding；若需对外服务必须补充契约并将 exposure 改为 external。
 5. 知识图谱与 RTM 是静态追溯资产，不自动等价于运行时调用链；跨语言/多仓库项目需扩展 grammar、路径映射与独立扫描。
 6. 技能与工具未在真实 GitHub Runner 与模型凭据环境下执行本轮本地验证；CI 配置需在课堂/团队仓库中实际触发一次并归档运行日志。
 7. 复用后必须重新生成 manifest 与 zip，任何手改 manifest 或跳过 `check_assets` 的操作都会导致发布包不可复现。
@@ -130,7 +130,7 @@ rg -n "locker|OrderService|CellService|NotificationService|快递柜|/api/order"
 | W1 | 复制 asset-lab 到临时目录，执行 `python tools/check_skills.py assets/04-skills` | 4 技能 0 错误 0 警告 | 保留命令到第 3 节 |
 | W2 | 执行 `python tools/check_contracts.py assets/02-oas` | 初版指南未列出该命令，发现 prompt 02 引用了不存在的工具 | 已补充 `tools/check_contracts.py` 并写入第 3 节 |
 | W3 | 执行 `python tools/check_layers.py assets/01-code/src/main/java com.locker` | 初版指南未列出该命令，发现 prompt 03 引用了不存在的工具 | 已补充 `tools/check_layers.py` 并写入第 3 节 |
-| W4 | 执行 `python tools/offline_skill_audit.py --root . --out reports/skills` | 发现 FR-002/FR-007/FR-009 接口在 KG/RTM 中但 OAS 仅三份契约，产生 3 条 Minor | 在 4.2 与第 7 节明确 OAS 边界；不误标 Blocker |
+| W4 | 执行 `python tools/offline_skill_audit.py --root . --out reports/skills` | 初版发现 FR-002/FR-007/FR-009 接口未在三份 OAS 中，产生 3 条 Minor；复核后确认它们是内部接口 | 在 SRS 第 7 节与 graph.json 将内部接口标记 `exposure=internal`，更新 completeness-check 规则仅对 exposure=external 要求 OAS；复跑后四技能 findings 均为 0 |
 | W5 | 执行 `python tools/generate_manifest.py --version v1.0.0` 后 `python tools/check_assets.py .` | 生成 0 错误 0 警告 自评 100 | 写入第 3、6 节顺序 |
 | W6 | 按第 4.1 节替换包名 `com.locker`→临时包名并运行 check_layers | 初版容易只改 Java 忘记同步 `check_layers.py` 参数 | 第 3/4 节明确同步调用参数与目录 |
 | W7 | 按第 3 节运行 `ci/verify.sh`（无 DSH 环境） | 已增加离线 fallback，但有 DSH 时优先 headless | 第 6 节与 ci-flow 说明 |

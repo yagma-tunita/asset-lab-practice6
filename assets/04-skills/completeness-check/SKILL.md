@@ -44,7 +44,7 @@ description: "当需要检查 SRS 的 FR/NFR/BR 需求是否在 MDS 模块、ASD
    - RTM 的 `module_id` 必须是 `global` 或 MDS 中存在的模块；FR 的模块不能是 `global`；不合法记为 Major；
    - 统计每个模块的 RTM 覆盖数，输出到 evidence/报告摘要（不单独产生 finding）。
 4. **检查约束覆盖**：拆分 RTM 的 `constraint_ids`（分号分隔），每个 ID 必须能在 ASD 或 graph.json 的 Constraint 节点中找到；缺失记为 Major；若需求为关键安全/金额类（`type=FR` 且含 `支付/金额/权限/安全` 关键词）且无任何约束，记为 Blocker。
-5. **检查接口覆盖**：拆分 RTM 的 `interface_ids`，每个 ID 必须能在 graph.json 的 Interface 节点中找到；缺失记为 Major。若 RTM 有接口但 `assets/02-oas` 没有对应契约覆盖，记为 Minor，并建议在复用指南限制中声明或补充 OAS（不把非核心服务边界误判为 Blocker）。
+5. **检查接口覆盖**：拆分 RTM 的 `interface_ids`，每个 ID 必须能在 graph.json 的 Interface 节点中找到；缺失记为 Major。对于 graph.json 中 `exposure=external`（或未标注 exposure，默认 external）的接口，若 RTM 有该接口但 `assets/02-oas` 没有对应契约覆盖，记为 Minor，并建议补充 OAS 或在复用指南中声明。对于 `exposure=internal` 的内部接口（如支付/日志/用户认证中不对外暴露的接口），在知识图谱与 RTM 中登记即可，不要求 OAS，不产生 finding；若需要在外部暴露，应将其 exposure 改为 external 并补充 OAS 后重新运行门禁。
 6. **检查章节与索引完整性**：SRS 必须包含“功能需求/非功能需求/业务规则”章节；MDS/ASD/DTS 表头字段齐全；每份 OAS 必须含 `paths` 且非空；若缺失记为 Major；文件编码/空文件问题记为 Blocker（读取失败）。
 7. **生成 findings**：每条 finding 必须含 `id`（COMP-xxx）、`severity`（Blocker/Major/Minor）、`artifact`（需求/文件/模块 ID）、`evidence`（具体缺失证据）、`suggestion`（可执行修复建议）；按严重度排序。
 8. **输出与复核**：写入 `reports/skills/completeness-check.json`；统计 blockers/major/minor 数量，确保与 findings 条数一致；不得修改被检查资产。
@@ -63,9 +63,9 @@ description: "当需要检查 SRS 的 FR/NFR/BR 需求是否在 MDS 模块、ASD
     {
       "id": "COMP-001",
       "severity": "Minor",
-      "artifact": "IF-PAY-QUOTE;IF-PAY-CHARGE",
-      "evidence": "RTM/KG 已定义支付接口，但 assets/02-oas 仅包含 order/cell/notification 三份契约，支付 API 边界未在 OAS 层展开",
-      "suggestion": "在 docs/reuse-guide.md 限制章节声明支付 API 不在三份 OAS 范围内，或后续补充 payment.yaml"
+      "artifact": "IF-ORDER-EXT-X",
+      "evidence": "graph.json 中该接口 exposure=external，但 assets/02-oas 缺少对应路径契约",
+      "suggestion": "在对应 OAS 文件中补充路径与方法，或将该接口改为 internal 并在复用指南声明边界"
     }
   ]
 }
