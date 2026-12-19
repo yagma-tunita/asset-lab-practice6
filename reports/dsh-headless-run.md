@@ -2,7 +2,7 @@
 
 - 日期：2026-12-19
 - dsh 版本：`0.3.0-rc.4`（npm 全局安装，`npm install -g @deepseek-ai/dsh@0.3.0-rc.4`，安装前缀 `D:\MTS`）
-- 模型凭据：从本机 `C:\Users\22462\Desktop\Nosql.txt` 读取并仅注入进程环境变量 `DEEPSEEK_API_KEY`，**未写入仓库、脚本或本记录**
+- 模型凭据：从本机本地 API Key 文件读取并仅注入进程环境变量 `DEEPSEEK_API_KEY`，**未写入仓库、脚本或本记录**
 - 运行环境：Windows 11；Python 3.11.9；Git Bash 5.2（ci/verify.sh）
 
 ## 运行 1：直接调用 headless 运行四技能
@@ -23,9 +23,9 @@ dsh --profile headless --permission-mode workspace-write --approval-policy never
 ## 运行 2：ci/verify.sh 检测到 dsh 后走 headless 路径
 
 ```bash
-export DEEPSEEK_API_KEY="$(cat /c/Users/22462/Desktop/Nosql.txt | tr -d '\r\n')"   # 仅进程环境，不写入文件
+export DEEPSEEK_API_KEY='<从本地 API Key 文件读取，仅进程环境，不写入文件>'
 export PATH="/d/MTS:$PATH"
-cd /c/Users/22462/Desktop/out/asset-lab
+cd <asset-lab 工作目录>
 bash ci/verify.sh
 ```
 

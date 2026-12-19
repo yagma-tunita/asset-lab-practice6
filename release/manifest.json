@@ -204,8 +204,8 @@
     },
     {
       "path": "docs/self-assessment.md",
-      "sha256": "10864371ce91294c1decd1a2c86de508e1ebb95c977226f7708228f554558ece",
-      "bytes": 8114
+      "sha256": "1551789f00675dfefa11bdc7239f9a4ea81948c0d2787ac2494553278c280197",
+      "bytes": 8110
     },
     {
       "path": "docs/tlcd/constraints.csv",

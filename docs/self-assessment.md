@@ -67,7 +67,7 @@
 
 ## 8. 诚实说明与扣分点自查
 
-1. **DSH headless 已实测但 workflow 仍为本地/静态验证**：已安装 dsh 0.3.0-rc.4，使用桌面 Nosql.txt 提供的本地 API Key（不写入仓库）实际运行直接 headless 提示词与 `ci/verify.sh`，两者退出码均为 0，四份 JSON 结果与离线复核一致（blockers=0, major=0, minor=3）；`ci/verify.sh` 中的 headless 依据 AGENTS.md 调用了 `offline_skill_audit.py`，直接 headless 提示词亦由模型阅读 SKILL.md 完成检查并写出相同 JSON。GitHub Actions Runner 仍未实际触发（见下条）。
+1. **DSH headless 已实测但 workflow 仍为本地/静态验证**：已安装 dsh 0.3.0-rc.4，使用本地 API Key 文件提供的凭据（不写入仓库）实际运行直接 headless 提示词与 `ci/verify.sh`，两者退出码均为 0，四份 JSON 结果与离线复核一致（blockers=0, major=0, minor=3）；`ci/verify.sh` 中的 headless 依据 AGENTS.md 调用了 `offline_skill_audit.py`，直接 headless 提示词亦由模型阅读 SKILL.md 完成检查并写出相同 JSON。GitHub Actions Runner 仍未实际触发（见下条）。
 2. **GitHub Actions Runner 未实际触发**：工作流为静态检查与本地 verify.sh 验证结果；需在课程仓库配置 `DEEPSEEK_API_KEY` Secret 后触发一次以完成线上证据闭环。本地 dsh headless 与 verify.sh 已实测通过。
 3. **OAS 仅三份**：payment/log/user 图形接口无对应 OAS，属于本资产包范围限制；completeness-check 已报 3 条 Minor，复用指南限制已写明；不影响 gate（Blocker=0）。
 4. **走查非第三人**：走查由本人独立复现完成，未邀请未参与同学；记录真实卡点与修复，建议课堂互评时再补一次第三人走查签字。

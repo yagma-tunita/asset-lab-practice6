@@ -2,7 +2,7 @@
 
 - 日期：2026-12-19
 - 环境：Windows 11；Python 3.11.9；Git 2.53.0；PyYAML 可用；Word 可用（仅用于实践报告 PDF 生成）
-- 说明：本机已安装 dsh 0.3.0-rc.4，使用桌面 Nosql.txt 提供的本地 API Key（仅注入进程环境，不写入仓库）实际运行了 headless 与 `ci/verify.sh`（退出码均 0），详见 `reports/dsh-headless-run.md`。`tools/offline_skill_audit.py` 继续用于确定性复核与注入缺陷测试；CI workflow 保留 headless 调用与 Secrets 注入。
+- 说明：本机已安装 dsh 0.3.0-rc.4，使用本地 API Key 文件提供的凭据（仅注入进程环境，不写入仓库）实际运行了 headless 与 `ci/verify.sh`（退出码均 0），详见 `reports/dsh-headless-run.md`。`tools/offline_skill_audit.py` 继续用于确定性复核与注入缺陷测试；CI workflow 保留 headless 调用与 Secrets 注入。
 
 ## 1. 工具链逐项验证
 
