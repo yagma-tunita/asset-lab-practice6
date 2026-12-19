@@ -38,11 +38,11 @@
 4. 代码层补充 `CellController`、`NotificationController`，与 OAS operationId 对齐；四层依赖检查通过。
 5. 生成四份技能 JSON、`reports/gate.json`、注入缺陷记录、验证日志与自评；manifest 与 zip 发布附件。
 6. 完善 `docs/ci-flow.md`、`ci/verify.sh`、workflow（Secrets、artifacts、permissions）；复用指南七节与参数化总表、走查记录补全。
-7. 安装 dsh 0.3.0-rc.4 并实际运行 headless 四技能检查（退出码 0），验证 `ci/verify.sh` 在检测到 dsh 时走 headless 路径；推送 private GitHub 仓库并通过 GitHub Actions 在线运行成功（run 50451712822，Node 24 + dsh@0.3.0-rc.4）。
+7. 安装 dsh 0.3.0-rc.4 并实际运行 headless 四技能检查（退出码 0），验证 `ci/verify.sh` 在检测到 dsh 时走 headless 路径；推送 public GitHub 仓库并通过 GitHub Actions 在线运行成功（run 50451712822，Node 24 + dsh@0.3.0-rc.4）。
 8. 明确 OAS 暴露范围：SRS 第 7 节与 graph.json 标记内部接口 exposure=internal，completeness-check 仅对 exposure=external 接口要求 OAS，最终四技能 findings=0，gate 0/0/0。
 
 ## 已知限制
 
-- 已在本机安装 dsh 0.3.0-rc.4 并通过本地 API Key（不写入仓库）实际运行 `dsh --profile headless` 与 `ci/verify.sh`，退出码均为 0；GitHub Actions 在线运行 run `50451712822`（private 仓库 `yagma-tunita/asset-lab-practice6`，commit `bf71c51`）结论 **success**，证据见 `reports/github-actions/`。
+- 已在本机安装 dsh 0.3.0-rc.4 并通过本地 API Key（不写入仓库）实际运行 `dsh --profile headless` 与 `ci/verify.sh`，退出码均为 0；GitHub Actions 在线运行 run `50451712822`（public 仓库 `yagma-tunita/asset-lab-practice6`，commit `bf71c51`）结论 **success**，证据见 `reports/github-actions/`。
 - OAS 仅覆盖 order/cell/notification 三份对外核心契约；payment/log/user 内部接口已在图谱/RTM 登记并在 graph.json 标记 exposure=internal（见复用指南第 4.2/7 节），不产生 finding；若需对外暴露须补 OAS 并改 exposure=external。
-- 代码为四层骨架，不含生产级 Spring/DB/网关实现；Release 为本地演练，未推送公共仓库。
+- 代码为四层骨架，不含生产级 Spring/DB/网关实现；仓库已设为 public（含 tag v1.0.0），未创建 GitHub Release 页面。

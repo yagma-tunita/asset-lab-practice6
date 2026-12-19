@@ -44,4 +44,4 @@ bash ci/verify.sh
 
 ## 结论
 
-dsh 已实际安装并完成 headless 路径验证（直接 headless 与 `ci/verify.sh` 均退出码 0，最终 gate 0/0/0）；本地 API Key 只用于进程环境，不出现在 Git、manifest、zip 或报告中。`tools/offline_skill_audit.py` 继续用于确定性复核与注入缺陷测试。GitHub Actions 在线运行也已实测通过：private 仓库 `yagma-tunita/asset-lab-practice6` 的 run `50451712822` 结论 success（Node 24 + dsh@0.3.0-rc.4，Secrets 注入 Key），证据见 `reports/github-actions/`。
+dsh 已实际安装并完成 headless 路径验证（直接 headless 与 `ci/verify.sh` 均退出码 0，最终 gate 0/0/0）；本地 API Key 只用于进程环境，不出现在 Git、manifest、zip 或报告中。`tools/offline_skill_audit.py` 继续用于确定性复核与注入缺陷测试。GitHub Actions 在线运行也已实测通过：public 仓库 `yagma-tunita/asset-lab-practice6` 的 run `50451712822` 结论 success（Node 24 + dsh@0.3.0-rc.4，Secrets 注入 Key），证据见 `reports/github-actions/`。

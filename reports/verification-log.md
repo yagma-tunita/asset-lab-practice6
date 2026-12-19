@@ -92,18 +92,18 @@ REUSE_TEST_OK=True
 - 发布附件 `release/asset-pack-v1.0.0.zip` 由 `assets/`、`docs/`、`ci/`、`tools/`、`reports/`、`.github/workflows/`、`README.md`、`AGENTS.md`、`release/manifest.json`、`release/README.md` 打包；
 - 附件内容与 `release/manifest.json` 的 42 个文件记录对应（清单覆盖 assets/docs/ci/.github/workflows）；
 - 验证方式：解压后运行 `python tools/check_assets.py .` 与 `python tools/check_gate.py reports/gate.json`；
-- Git：`git log --oneline` 记录 baseline、完成版与 DSH 实测提交；本地 tag `v1.0.0`（模拟 Release，不推送公共仓库）。
+- Git：`git log --oneline` 记录 baseline、完成版与 DSH 实测提交；tag `v1.0.0` 已推送至 public 仓库（未创建 GitHub Release 页面）。
 
 ## 6. 未执行项与限制
 
 1. 已实际安装 dsh 0.3.0-rc.4 并运行 headless 与 `ci/verify.sh`（退出码 0，见 `reports/dsh-headless-run.md`）；`ci/verify.sh` 的 headless 按 AGENTS.md 命令执行离线审计器，直接 headless 提示词亦由模型读取 SKILL.md 并写出相同 JSON。
-2. GitHub Actions 在线运行已完成：private 仓库 `yagma-tunita/asset-lab-practice6` 初次运行 run 50451599375 因 Node 22 + 未锁定 dsh 版本失败（npm ETARGET）；修复为 Node 24 + dsh@0.3.0-rc.4 后 run 50451712822 结论 success，artifact 与 job 日志已归档到 `reports/github-actions/`。仓库保持 private，未公开到公共仓库。
+2. GitHub Actions 在线运行已完成：public 仓库 `yagma-tunita/asset-lab-practice6` 初次运行 run 50451599375 因 Node 22 + 未锁定 dsh 版本失败（npm ETARGET）；修复为 Node 24 + dsh@0.3.0-rc.4 后 run 50451712822 结论 success，artifact 与 job 日志已归档到 `reports/github-actions/`。仓库已设为 public，可直接访问 https://github.com/yagma-tunita/asset-lab-practice6 。
 3. 未进行真实浏览器/运行时业务流程测试；代码为四层骨架，不含 Spring/DB/网关实现。OAS 仅覆盖三个对外核心服务，内部接口通过 exposure=internal 明确边界，不产生 finding。
 
 
 ## 7. GitHub Actions 在线运行
 
-- 仓库：`yagma-tunita/asset-lab-practice6`（private）
+- 仓库：`yagma-tunita/asset-lab-practice6`（public）
 - 工作流：`.github/workflows/design-gate.yml`（design-gate，Node 24 + Python 3.11 + pyyaml + dsh@0.3.0-rc.4 + Secrets + upload-artifact）
 - Secret：`DEEPSEEK_API_KEY` 通过 GitHub Actions Secrets API 使用仓库公钥加密写入；未写入 Git/日志/artifact（日志中显示 `DEEPSEEK_API_KEY: ***`）
 - 首次运行 `50451599375`（commit `73ea712`）：失败于 `npm install -g @deepseek-ai/dsh`，npm `ETARGET`（`@deepseek-ai/dsh@*` 不能匹配 prerelease；Node 22 亦不满足引擎要求）

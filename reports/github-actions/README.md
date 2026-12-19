@@ -1,6 +1,6 @@
 # GitHub Actions 在线运行证据
 
-- 仓库：`yagma-tunita/asset-lab-practice6`（private）
+- 仓库：`yagma-tunita/asset-lab-practice6`（public）
 - 仓库地址：https://github.com/yagma-tunita/asset-lab-practice6
 - 工作流：`.github/workflows/design-gate.yml`（design-gate）
 - 首次运行（失败记录）：run `50451599375`，commit `73ea712`；失败步骤为 `npm install -g @deepseek-ai/dsh`，原因：未锁定版本导致 npm `ETARGET`（`@deepseek-ai/dsh@*` 不能匹配 prerelease 版本），且 Node 22 不满足 dsh 的引擎要求。
@@ -16,4 +16,4 @@
   - `github-actions-run.json`（运行元数据摘要：run_id/head_sha/conclusion 等）
 - Secret：通过 GitHub Actions Secrets API 使用仓库公钥加密写入 `DEEPSEEK_API_KEY`；未写入仓库文件、日志或 artifact。
 
-> 说明：仓库保持 private（未公开到公共仓库）；如需教师查看，可在 GitHub 仓库设置中添加 collaborator 或按课程要求改为 public。
+> 说明：仓库已设为 public，可直接访问 https://github.com/yagma-tunita/asset-lab-practice6 。

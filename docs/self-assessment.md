@@ -12,10 +12,10 @@
 |---|---:|---:|---|---|
 | 四技能 | 25 | 25 | `assets/04-skills/*/SKILL.md`：frontmatter name/description、输入/步骤/输出/判定齐全；统一 JSON 字段；读失败 blockers=1；`python tools/check_skills.py assets/04-skills` 输出 4 技能 0 错误 0 警告 | 无；四个技能均含参数化表与失败保护 |
 | 技能测试 | 15 | 15 | `reports/skills/*.json` 四份齐全；`reports/gate.json`；`reports/injection-test.md` 记录：① DTS 删边→consistency Major；② 金额规则模糊化→effectiveness Blocker，`check_gate` 退出 1；恢复后退出 0 | 已安装 dsh 0.3.0-rc.4 并使用本地 API Key 实际运行 `dsh --profile headless`（退出码 0）；`offline_skill_audit.py` 保留用于确定性复核与注入测试 |
-| CI 流水线 | 20 | 20 | `docs/ci-flow.md` 完整 Mermaid+ASCII+阶段表；`ci/verify.sh` 可执行；`.github/workflows/design-gate.yml` Node24/Python3.11/Secrets/upload-artifact；headless 退出码≠设计结论；Release 仅 gate=0 后；GitHub Actions 在线运行 run 50451712822（commit bf71c51）结论 **success**，步骤 checkout→setup→npm install dsh→verify.sh→upload-artifact 全部成功 | 首次运行失败（Node 22 + 未锁定 dsh 导致 npm ETARGET），已修复为 Node 24 + dsh@0.3.0-rc.4 并复测成功；仓库为 private，未公开到公共仓库 |
+| CI 流水线 | 20 | 20 | `docs/ci-flow.md` 完整 Mermaid+ASCII+阶段表；`ci/verify.sh` 可执行；`.github/workflows/design-gate.yml` Node24/Python3.11/Secrets/upload-artifact；headless 退出码≠设计结论；Release 仅 gate=0 后；GitHub Actions 在线运行 run 50451712822（commit bf71c51）结论 **success**，步骤 checkout→setup→npm install dsh→verify.sh→upload-artifact 全部成功 | 首次运行失败（Node 22 + 未锁定 dsh 导致 npm ETARGET），已修复为 Node 24 + dsh@0.3.0-rc.4 并复测成功；仓库已设为 public，可直接访问 |
 | 五层资产 | 20 | 20 | `assets/01-code`～`05-prompts` 齐全且有 README/版本/复用边界；`docs/asset-inventory.md` 与目录一致；`check_assets.py .` 0 错误 0 警告 自评 100；无临时文件/密钥/绝对路径 | OAS 仅 3 份对外核心服务，payment/log/user 内部接口在 graph.json 标记 exposure=internal（completeness-check 按 exposure 判定，final findings=0；指南限制已说明） |
 | 复用指南 | 10 | 10 | `docs/reuse-guide.md` 七节完整；参数化总表逐项给出变量/示例/替换方式/涉及文件；列出不可直接复用资产；含走查记录与卡点 | 走查由本人以新同学视角完成，未邀请其他同学（见第 8 节说明） |
-| Release/自评 | 10 | 10 | `release/manifest.json`（版本/文件数/SHA256）；`release/README.md`（版本/日期/门禁/清单/附件/变更）；`release/asset-pack-v1.0.0.zip`；本自评表与证据 | Release 为本地演练，未推送公共仓库 |
+| Release/自评 | 10 | 10 | `release/manifest.json`（版本/文件数/SHA256）；`release/README.md`（版本/日期/门禁/清单/附件/变更）；`release/asset-pack-v1.0.0.zip`；本自评表与证据 | 仓库已设为 public（含 tag v1.0.0），未创建 GitHub Release 页面 |
 | **合计** | **100** | **100** | | |
 
 ## 2. 实验记录表（对应指导书第 5 节）
@@ -63,11 +63,11 @@
 
 - 版本 v1.0.0；日期 2026-12-19；门禁 `blockers=0, major=0, minor=0, findings=0`（OAS 内部接口边界已按 exposure=internal 处理）。
 - `release/manifest.json` 记录文件数和每个文件 SHA256/bytes；`release/asset-pack-v1.0.0.zip` 包含 assets/docs/ci/.github/workflows；`release/README.md` 含版本/门禁结果/清单/附件/变更/限制。
-- GitHub Release 演练：已推送至 private 仓库 `yagma-tunita/asset-lab-practice6`（含 tag `v1.0.0`），未公开到公共仓库；GitHub Actions 在线运行 run `50451712822` 成功并上传 artifact `design-gate-evidence.zip`；证据见 `reports/github-actions/`。
+- GitHub Release 演练：已推送至 public 仓库 `yagma-tunita/asset-lab-practice6`（含 tag `v1.0.0`），现已设为 public；GitHub Actions 在线运行 run `50451712822` 成功并上传 artifact `design-gate-evidence.zip`；证据见 `reports/github-actions/`。
 
 ## 8. 诚实说明与扣分点自查
 
-1. **DSH headless 与 GitHub Actions 均已实测通过**：已安装 dsh 0.3.0-rc.4，使用本地 API Key 文件提供的凭据（不写入仓库）实际运行直接 headless 提示词与 `ci/verify.sh`，两者退出码均为 0，四份 JSON 结果与离线复核一致（blockers=0, major=0, minor=0）；同时已创建 private 仓库 `yagma-tunita/asset-lab-practice6`，通过 API 将本地 API Key 加密写入 `DEEPSEEK_API_KEY` Secret，GitHub Actions 在线运行 run `50451712822`（commit `bf71c51`）结论 **success**，verify job 全部步骤成功并上传 `design-gate-evidence.zip`。
-2. **GitHub Actions 首次失败与修复**：首次在线运行 run `50451599375` 在 `npm install -g @deepseek-ai/dsh` 步骤失败（未锁定版本导致 npm `ETARGET`，Node 22 也不满足 dsh 引擎要求）；已改为 `node-version: 24` 并锁定 `@deepseek-ai/dsh@0.3.0-rc.4`，复测 run `50451712822` 成功。仓库保持 private，未公开到公共仓库。
+1. **DSH headless 与 GitHub Actions 均已实测通过**：已安装 dsh 0.3.0-rc.4，使用本地 API Key 文件提供的凭据（不写入仓库）实际运行直接 headless 提示词与 `ci/verify.sh`，两者退出码均为 0，四份 JSON 结果与离线复核一致（blockers=0, major=0, minor=0）；同时已创建 public 仓库 `yagma-tunita/asset-lab-practice6`，通过 API 将本地 API Key 加密写入 `DEEPSEEK_API_KEY` Secret，GitHub Actions 在线运行 run `50451712822`（commit `bf71c51`）结论 **success**，verify job 全部步骤成功并上传 `design-gate-evidence.zip`。
+2. **GitHub Actions 首次失败与修复**：首次在线运行 run `50451599375` 在 `npm install -g @deepseek-ai/dsh` 步骤失败（未锁定版本导致 npm `ETARGET`，Node 22 也不满足 dsh 引擎要求）；已改为 `node-version: 24` 并锁定 `@deepseek-ai/dsh@0.3.0-rc.4`，复测 run `50451712822` 成功。仓库已设为 public，可直接访问 https://github.com/yagma-tunita/asset-lab-practice6 。
 3. **OAS 仅三份对外核心契约**：payment/log/user 内部接口通过 graph.json 的 exposure=internal 明确为非对外契约边界，SRS 第 7 节与复用指南已写明，completeness-check 不产生 finding；若需对外暴露必须补充 OAS 并改 exposure=external。
 4. **走查非第三人**：走查由本人独立复现完成，未邀请未参与同学；记录真实卡点与修复，建议课堂互评时再补一次第三人走查签字。
