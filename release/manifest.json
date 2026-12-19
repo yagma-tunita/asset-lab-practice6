@@ -4,8 +4,8 @@
   "files": [
     {
       "path": ".github/workflows/design-gate.yml",
-      "sha256": "1bd6f6360599f94955cab5955a0ee5100768712549250680226e85b8e42324cf",
-      "bytes": 1089
+      "sha256": "401c015f457062645ead8c0fdb949631274b1499ea6b8bf34612c96e36d9f431",
+      "bytes": 1100
     },
     {
       "path": "assets/01-code/README.md",
@@ -189,8 +189,8 @@
     },
     {
       "path": "docs/ci-flow.md",
-      "sha256": "a2c6bb73da1083c08b90bca420be600c10c499b198308ec10f3191d52b5b2acc",
-      "bytes": 6518
+      "sha256": "fcede7920648b89faca16452ca209067e4ad67dff945e8a1f42f7ff68f95c823",
+      "bytes": 6545
     },
     {
       "path": "docs/reuse-guide.md",

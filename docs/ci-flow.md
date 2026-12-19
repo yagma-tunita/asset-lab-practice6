@@ -1,4 +1,4 @@
-# headless + CI 校验流水线（asset-lab v1.0.0）
+﻿# headless + CI 校验流水线（asset-lab v1.0.0）
 
 ## 1. 设计目标
 
@@ -15,8 +15,8 @@
 ```mermaid
 flowchart LR
   A[push / pull_request / workflow_dispatch] --> B[checkout 仓库]
-  B --> C[setup Node 22 + Python 3.11]
-  C --> D[pip install pyyaml; npm install -g @deepseek-ai/dsh]
+  B --> C[setup Node 24 + Python 3.11]
+  C --> D[pip install pyyaml; npm install -g @deepseek-ai/dsh@0.3.0-rc.4]
   D --> E[check_skills.py 四技能结构检查]
   E --> F[headless 运行四技能: completeness / correctness / consistency / effectiveness]
   F --> G[reports/skills/*.json]
@@ -89,4 +89,5 @@ python tools/check_assets.py .
 
 ## 7. 与 workflow 的对应
 
-`.github/workflows/design-gate.yml` 包含：checkout → setup-node 22 → setup-python 3.11 → pip install pyyaml → npm install -g @deepseek-ai/dsh → `bash ci/verify.sh`（env 注入 Secrets）→ upload-artifact（gate.json、manifest、skills 报告）。`ci/verify.sh` 在检测到 `dsh` 时运行 headless；本机已安装 dsh 0.3.0-rc.4 并实测 headless 路径 exit 0；无 dsh 的本地环境使用离线审计器，保持与 SKILL.md 判定规则一致。
+`.github/workflows/design-gate.yml` 包含：checkout → setup-node 24 → setup-python 3.11 → pip install pyyaml → npm install -g @deepseek-ai/dsh@0.3.0-rc.4 → `bash ci/verify.sh`（env 注入 Secrets）→ upload-artifact（gate.json、manifest、skills 报告）。`ci/verify.sh` 在检测到 `dsh` 时运行 headless；本机已安装 dsh 0.3.0-rc.4 并实测 headless 路径 exit 0；无 dsh 的本地环境使用离线审计器，保持与 SKILL.md 判定规则一致。
+
