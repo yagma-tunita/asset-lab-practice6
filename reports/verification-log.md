@@ -1,8 +1,8 @@
-# 本地验证日志（asset-lab v1.0.0）
+﻿# 本地验证日志（asset-lab v1.0.0）
 
 - 日期：2026-12-19
 - 环境：Windows 11；Python 3.11.9；Git 2.53.0；PyYAML 可用；Word 可用（仅用于实践报告 PDF 生成）
-- 说明：本机无 `dsh` 命令与 `DEEPSEEK_API_KEY`，四技能 JSON 使用 `tools/offline_skill_audit.py` 按四个 SKILL.md 的同一判定规则离线复核；`ci/verify.sh` 在有 dsh 时优先走 headless，无 dsh 时走离线复核。CI workflow 本身保留 headless 调用与 Secrets 注入。
+- 说明：本机已安装 dsh 0.3.0-rc.4，使用桌面 Nosql.txt 提供的本地 API Key（仅注入进程环境，不写入仓库）实际运行了 headless 与 `ci/verify.sh`（退出码均 0），详见 `reports/dsh-headless-run.md`。`tools/offline_skill_audit.py` 继续用于确定性复核与注入缺陷测试；CI workflow 保留 headless 调用与 Secrets 注入。
 
 ## 1. 工具链逐项验证
 
@@ -65,7 +65,9 @@ $ python tools/check_assets.py .
 [exit=0]
 ```
 
-## 2. ci/verify.sh 本地执行（Git Bash）
+## 2. ci/verify.sh 本地执行（Git Bash；首次无 dsh 时 fallback 验证）
+
+> 注：安装 dsh 后的正式 headless 实测见 `reports/dsh-headless-run.md`（退出码 0）；本节保留首次无 dsh 环境下的 fallback 记录。
 
 ```text
 # 技能结构检查：4 技能，0 错误 0 警告
@@ -121,6 +123,7 @@ REUSE_TEST_OK=True
 
 ## 6. 未执行项与限制
 
-1. 未实际连接 DSH/模型运行 headless（本机无 dsh 与 API Key）；离线审计按同一 SKILL.md 规则复核，证据已如实标注。
-2. 未实际触发 GitHub Actions Runner（无公共仓库推送/Secrets）；workflow 经静态检查与本地 verify.sh 验证，需课堂配置 Secret 后触发一次。
+1. 已实际安装 dsh 0.3.0-rc.4 并运行 headless 与 `ci/verify.sh`（退出码 0，见 `reports/dsh-headless-run.md`）；其中 `ci/verify.sh` 的 headless 按 AGENTS.md 调用 offline_skill_audit.py，直接 headless 提示词运行也由模型读取 SKILL.md 并写出相同 JSON。离线审计仍用于注入测试与无 dsh 环境 fallback。
+2. 未实际触发 GitHub Actions Runner（无公共仓库推送/Secrets）；workflow 经静态检查与本地 verify.sh（含 dsh headless 路径）验证，需课堂配置 Secret 后触发一次。
 3. 未进行真实浏览器/运行时业务流程测试；代码为四层骨架，不含 Spring/DB/网关实现。
+

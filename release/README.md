@@ -38,9 +38,10 @@
 4. 代码层补充 `CellController`、`NotificationController`，与 OAS operationId 对齐；四层依赖检查通过。
 5. 生成四份技能 JSON、`reports/gate.json`、注入缺陷记录、验证日志与自评；manifest 与 zip 发布附件。
 6. 完善 `docs/ci-flow.md`、`ci/verify.sh`、workflow（Secrets、artifacts、permissions）；复用指南七节与参数化总表、走查记录补全。
+7. 安装 dsh 0.3.0-rc.4 并实际运行 headless 四技能检查（退出码 0），验证 `ci/verify.sh` 在检测到 dsh 时走 headless 路径。
 
 ## 已知限制
 
-- 本地环境无 dsh 与模型凭据，四技能 JSON 使用 `offline_skill_audit.py` 按 SKILL.md 同一规则复核；CI 中优先运行 `dsh --profile headless`，需配置 `DEEPSEEK_API_KEY` Secret。
+- 已在本机安装 dsh 0.3.0-rc.4 并通过本地 API Key（不写入仓库）实际运行 `dsh --profile headless` 与 `ci/verify.sh`，退出码均为 0；GitHub Actions Runner 未实际触发，workflow 需配置 `DEEPSEEK_API_KEY` Secret 后触发一次。
 - OAS 仅覆盖 order/cell/notification 三份核心契约；payment/log/user 接口已在图谱/RTM 登记但未提供 OAS（见复用指南第 4.2/7 节），产生 3 条非阻断 Minor。
 - 代码为四层骨架，不含生产级 Spring/DB/网关实现；Release 为本地演练，未推送公共仓库。

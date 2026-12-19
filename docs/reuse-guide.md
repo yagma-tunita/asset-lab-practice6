@@ -114,7 +114,7 @@ rg -n "locker|OrderService|CellService|NotificationService|快递柜|/api/order"
 ## 7. 限制
 
 1. 四个技能是提示词封装 + 离线审计器的规则复核，不是形式化证明；不能覆盖未定义的检查项、自然语言歧义与运行时行为。
-2. `tools/offline_skill_audit.py` 是本地无 DSH 凭据时的规则副本（用于复核与注入测试）；真实 CI 仍以 DSH headless 运行 SKILL.md 为准，两者判定口径需随 SKILL.md 变更同步维护。
+2. `tools/offline_skill_audit.py` 是本地确定性规则副本（用于注入测试与无 DSH 时 fallback）；本轮已安装 dsh 0.3.0-rc.4 并用本地 API Key 实际运行 headless 与 `ci/verify.sh`，结果与离线复核一致；真实 CI 仍以 DSH headless 运行 SKILL.md 为准，两者判定口径需随 SKILL.md 变更同步维护。
 3. 代码资产是四层参考骨架，不含 Spring Boot 启动类、数据库迁移、事务、真实支付/短信网关与安全加固；生产复用必须补齐实现、单元/集成测试与安全评审。
 4. OAS 仅覆盖 order/cell/notification 三个核心服务；payment/log/user 图形接口未提供 OAS，属于已知边界，已在 completeness-check 的 Minor finding 与第 4.2 节说明；若需对外服务必须补充契约。
 5. 知识图谱与 RTM 是静态追溯资产，不自动等价于运行时调用链；跨语言/多仓库项目需扩展 grammar、路径映射与独立扫描。
