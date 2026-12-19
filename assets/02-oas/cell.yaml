@@ -1,0 +1,94 @@
+openapi: 3.0.3
+info:
+  title: CellService API
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+tags:
+  - name: CellService
+    x-mod-id: M-CELL
+paths:
+  /api/cell/v1/{code}/status:
+    get:
+      tags: [CellService]
+      summary: 查询格口状态
+      operationId: getCellStatus
+      x-api-id: OAS-CELL-001
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: 格口状态
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CellStatus'
+        '404':
+          description: 格口不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/cell/v1/{code}/open:
+    post:
+      tags: [CellService]
+      summary: 开锁
+      operationId: openCell
+      x-api-id: OAS-CELL-002
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: 开锁结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpenResult'
+        '409':
+          description: 格口不可用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  parameters:
+    CellCode:
+      name: code
+      in: path
+      required: true
+      schema: { type: string }
+  responses:
+    NotFound:
+      description: 未找到
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+    CellStatus:
+      type: object
+      required: [code, state]
+      properties:
+        code: { type: string }
+        state: { type: string, enum: [IDLE, OCCUPIED, WAITING, FAULT, MAINTENANCE] }
+    OpenResult:
+      type: object
+      required: [code, opened]
+      properties:
+        code: { type: string }
+        opened: { type: boolean }
+security: []
+externalDocs:
+  url: https://example.com/docs/cell

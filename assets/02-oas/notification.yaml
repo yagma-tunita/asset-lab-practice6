@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info:
+  title: NotificationService API
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+tags:
+  - name: NotificationService
+    x-mod-id: M-NOTIFY
+paths:
+  /api/notification/v1/send:
+    post:
+      tags: [NotificationService]
+      summary: 发送通知
+      operationId: sendNotification
+      x-api-id: OAS-NOTIFY-001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationRequest'
+      responses:
+        '202':
+          description: 已接受
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema: { type: string }
+  responses:
+    Accepted:
+      description: 已接受
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+    NotificationRequest:
+      type: object
+      required: [userId, type, content]
+      properties:
+        userId: { type: string }
+        type: { type: string, enum: [PICKUP, DROPOFF, OVERDUE, FAULT] }
+        content: { type: string }
+security: []
+externalDocs:
+  url: https://example.com/docs/notification

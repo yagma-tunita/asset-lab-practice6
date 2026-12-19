@@ -1,0 +1,501 @@
+{
+  "version": "kg-1.0",
+  "generated_at": "2026-11-11",
+  "nodes": [
+    {
+      "id": "CMP-USER",
+      "type": "Component",
+      "name": "用户与权限模块",
+      "responsibility": "管理用户、角色与认证授权",
+      "scope": "user",
+      "capabilities": [
+        "用户认证",
+        "角色鉴权"
+      ],
+      "forbidden": [
+        "直接操作格口状态",
+        "直接发送通知"
+      ],
+      "rtm": [
+        "FR-009"
+      ],
+      "source": "SRS 3.9/2"
+    },
+    {
+      "id": "CMP-CELL",
+      "type": "Component",
+      "name": "格口模块",
+      "responsibility": "管理格口物理状态与开锁指令",
+      "scope": "cell",
+      "capabilities": [
+        "格口状态查询",
+        "开锁指令",
+        "状态变更"
+      ],
+      "forbidden": [
+        "发送短信",
+        "直接修改订单"
+      ],
+      "rtm": [
+        "FR-004",
+        "FR-005"
+      ],
+      "source": "SRS 3.4/3.5"
+    },
+    {
+      "id": "CMP-ORDER",
+      "type": "Component",
+      "name": "订单模块",
+      "responsibility": "编排取件与投递流程",
+      "scope": "order",
+      "capabilities": [
+        "取件编排",
+        "投递编排",
+        "订单状态管理"
+      ],
+      "forbidden": [
+        "直接读写 locker 表",
+        "直接发送短信"
+      ],
+      "rtm": [
+        "FR-001",
+        "FR-003",
+        "FR-010"
+      ],
+      "source": "SRS 3.1/3.3/3.10"
+    },
+    {
+      "id": "CMP-PAY",
+      "type": "Component",
+      "name": "支付模块",
+      "responsibility": "计算超时费用并处理支付",
+      "scope": "pay",
+      "capabilities": [
+        "费用计算",
+        "支付流水"
+      ],
+      "forbidden": [
+        "直接查询 locker 表",
+        "直接开锁"
+      ],
+      "rtm": [
+        "FR-002"
+      ],
+      "source": "SRS 3.2"
+    },
+    {
+      "id": "CMP-NOTIFY",
+      "type": "Component",
+      "name": "通知模块",
+      "responsibility": "通过事件订阅发送短信与推送",
+      "scope": "notify",
+      "capabilities": [
+        "事件订阅",
+        "通知重试"
+      ],
+      "forbidden": [
+        "同步调用业务模块",
+        "直接修改格口"
+      ],
+      "rtm": [
+        "FR-006"
+      ],
+      "source": "SRS 3.6"
+    },
+    {
+      "id": "CMP-LOG",
+      "type": "Component",
+      "name": "日志与统计模块",
+      "responsibility": "追加审计日志并提供统计查询",
+      "scope": "log",
+      "capabilities": [
+        "日志追加",
+        "日志查询",
+        "统计报表"
+      ],
+      "forbidden": [
+        "修改历史日志",
+        "删除历史日志"
+      ],
+      "rtm": [
+        "FR-007",
+        "FR-008"
+      ],
+      "source": "SRS 3.7/3.8"
+    },
+    {
+      "id": "IF-USER-AUTH",
+      "type": "Interface",
+      "name": "用户认证接口",
+      "owner": "CMP-USER",
+      "method": "POST",
+      "path": "/api/user/v1/auth",
+      "summary": "校验账号密码或令牌并返回权限",
+      "rtm": [
+        "FR-009"
+      ],
+      "source": "SRS 3.9"
+    },
+    {
+      "id": "IF-ORDER-PICKUP",
+      "type": "Interface",
+      "name": "取件接口",
+      "owner": "CMP-ORDER",
+      "method": "POST",
+      "path": "/api/order/v1/pickup",
+      "summary": "校验取件码并完成取件编排",
+      "rtm": [
+        "FR-001"
+      ],
+      "source": "SRS 3.1"
+    },
+    {
+      "id": "IF-ORDER-DROPOFF",
+      "type": "Interface",
+      "name": "投递接口",
+      "owner": "CMP-ORDER",
+      "method": "POST",
+      "path": "/api/order/v1/dropoff",
+      "summary": "快递员选择格口并完成投递",
+      "rtm": [
+        "FR-003"
+      ],
+      "source": "SRS 3.3"
+    },
+    {
+      "id": "IF-CELL-STATUS",
+      "type": "Interface",
+      "name": "格口状态查询接口",
+      "owner": "CMP-CELL",
+      "method": "GET",
+      "path": "/api/cell/v1/{code}/status",
+      "summary": "查询格口状态与占用信息",
+      "rtm": [
+        "FR-004"
+      ],
+      "source": "SRS 3.4"
+    },
+    {
+      "id": "IF-CELL-OPEN",
+      "type": "Interface",
+      "name": "格口开锁接口",
+      "owner": "CMP-CELL",
+      "method": "POST",
+      "path": "/api/cell/v1/{code}/open",
+      "summary": "向硬件发送开锁指令并返回结果",
+      "rtm": [
+        "FR-001"
+      ],
+      "source": "SRS 3.1"
+    },
+    {
+      "id": "IF-PAY-QUOTE",
+      "type": "Interface",
+      "name": "费用查询接口",
+      "owner": "CMP-PAY",
+      "method": "POST",
+      "path": "/api/payment/v1/quote",
+      "summary": "计算超时费用",
+      "rtm": [
+        "FR-002"
+      ],
+      "source": "SRS 3.2"
+    },
+    {
+      "id": "IF-PAY-CHARGE",
+      "type": "Interface",
+      "name": "支付接口",
+      "owner": "CMP-PAY",
+      "method": "POST",
+      "path": "/api/payment/v1/charge",
+      "summary": "发起支付并记录流水",
+      "rtm": [
+        "FR-002"
+      ],
+      "source": "SRS 3.2"
+    },
+    {
+      "id": "IF-LOG-QUERY",
+      "type": "Interface",
+      "name": "日志查询接口",
+      "owner": "CMP-LOG",
+      "method": "GET",
+      "path": "/api/log/v1/operations",
+      "summary": "按格口/订单/时间查询日志",
+      "rtm": [
+        "FR-007"
+      ],
+      "source": "SRS 3.7"
+    },
+    {
+      "id": "C-ARCH-001",
+      "type": "Constraint",
+      "name": "分层单向依赖",
+      "level": "C-ARCH",
+      "scope": "global",
+      "rule": "Controller→Service→Repository 单向依赖，禁止反向与跨层穿透",
+      "forbidden": "跨层调用、Controller 直接写 SQL",
+      "rtm": [
+        "NFR-008"
+      ],
+      "source": "SRS 4"
+    },
+    {
+      "id": "C-ARCH-002",
+      "type": "Constraint",
+      "name": "通知必须事件异步",
+      "level": "C-ARCH",
+      "scope": "global",
+      "rule": "通知类操作通过事件总线异步发送",
+      "forbidden": "业务 Service 同步调用短信网关",
+      "rtm": [
+        "FR-006"
+      ],
+      "source": "SRS 3.6"
+    },
+    {
+      "id": "C-ARCH-003",
+      "type": "Constraint",
+      "name": "金额使用 BigDecimal",
+      "level": "C-ARCH",
+      "scope": "global",
+      "rule": "所有金额计算使用 BigDecimal",
+      "forbidden": "double/float 参与金额计算",
+      "rtm": [
+        "NFR-005"
+      ],
+      "source": "SRS 4"
+    },
+    {
+      "id": "C-MOD-001",
+      "type": "Constraint",
+      "name": "订单模块禁止直接操作格口表",
+      "level": "C-MOD",
+      "scope": "CMP-ORDER",
+      "rule": "订单只能通过格口模块接口读写格口状态",
+      "forbidden": "订单模块 import LockerRepository 或执行 locker SQL",
+      "rtm": [
+        "BR-010"
+      ],
+      "source": "SRS 5"
+    },
+    {
+      "id": "C-MOD-002",
+      "type": "Constraint",
+      "name": "格口状态唯一变更者",
+      "level": "C-MOD",
+      "scope": "CMP-CELL",
+      "rule": "只有格口模块可以变更格口状态",
+      "forbidden": "其他模块直接更新格口状态",
+      "rtm": [
+        "BR-009"
+      ],
+      "source": "SRS 5"
+    },
+    {
+      "id": "C-MOD-003",
+      "type": "Constraint",
+      "name": "日志只追加",
+      "level": "C-MOD",
+      "scope": "CMP-LOG",
+      "rule": "日志写入后不允许修改或删除",
+      "forbidden": "业务代码 update/delete 历史日志",
+      "rtm": [
+        "NFR-007"
+      ],
+      "source": "SRS 4"
+    },
+    {
+      "id": "C-CODE-001",
+      "type": "Constraint",
+      "name": "日期使用 ISO 8601",
+      "level": "C-CODE",
+      "scope": "global",
+      "rule": "日期时间统一 ISO 8601",
+      "forbidden": "自定义日期格式",
+      "rtm": [
+        "NFR-009"
+      ],
+      "source": "SRS 4"
+    },
+    {
+      "id": "C-CODE-002",
+      "type": "Constraint",
+      "name": "错误码三段式",
+      "level": "C-CODE",
+      "scope": "global",
+      "rule": "错误码采用系统码+模块码+场景码",
+      "forbidden": "无模块语义的裸数字错误码",
+      "rtm": [
+        "NFR-010"
+      ],
+      "source": "SRS 4"
+    },
+    {
+      "id": "C-CODE-003",
+      "type": "Constraint",
+      "name": "取件码六位数字且 24 小时有效",
+      "level": "C-CODE",
+      "scope": "CMP-ORDER",
+      "rule": "取件码为六位数字，生成后 24 小时内有效",
+      "forbidden": "复用旧码、超过 24 小时仍可取件",
+      "rtm": [
+        "NFR-004"
+      ],
+      "source": "SRS 4"
+    },
+    {
+      "id": "C-CODE-004",
+      "type": "Constraint",
+      "name": "支付回调幂等",
+      "level": "C-CODE",
+      "scope": "CMP-PAY",
+      "rule": "同一支付流水重复回调只生效一次",
+      "forbidden": "重复回调导致重复记账",
+      "rtm": [
+        "IMPLICIT"
+      ],
+      "source": "人工补充（行业惯例）"
+    }
+  ],
+  "edges": [
+    {
+      "from": "IF-USER-AUTH",
+      "to": "CMP-USER",
+      "type": "belongs_to",
+      "evidence": "SRS 3.9"
+    },
+    {
+      "from": "IF-ORDER-PICKUP",
+      "to": "CMP-ORDER",
+      "type": "belongs_to",
+      "evidence": "SRS 3.1"
+    },
+    {
+      "from": "IF-ORDER-DROPOFF",
+      "to": "CMP-ORDER",
+      "type": "belongs_to",
+      "evidence": "SRS 3.3"
+    },
+    {
+      "from": "IF-CELL-STATUS",
+      "to": "CMP-CELL",
+      "type": "belongs_to",
+      "evidence": "SRS 3.4"
+    },
+    {
+      "from": "IF-CELL-OPEN",
+      "to": "CMP-CELL",
+      "type": "belongs_to",
+      "evidence": "SRS 3.1"
+    },
+    {
+      "from": "IF-PAY-QUOTE",
+      "to": "CMP-PAY",
+      "type": "belongs_to",
+      "evidence": "SRS 3.2"
+    },
+    {
+      "from": "IF-PAY-CHARGE",
+      "to": "CMP-PAY",
+      "type": "belongs_to",
+      "evidence": "SRS 3.2"
+    },
+    {
+      "from": "IF-LOG-QUERY",
+      "to": "CMP-LOG",
+      "type": "belongs_to",
+      "evidence": "SRS 3.7"
+    },
+    {
+      "from": "CMP-ORDER",
+      "to": "CMP-USER",
+      "type": "depends_on",
+      "evidence": "SRS 3.1/3.2/3.3"
+    },
+    {
+      "from": "CMP-ORDER",
+      "to": "CMP-CELL",
+      "type": "depends_on",
+      "evidence": "SRS 3.1/3.2/3.3"
+    },
+    {
+      "from": "CMP-ORDER",
+      "to": "CMP-PAY",
+      "type": "depends_on",
+      "evidence": "SRS 3.1/3.2/3.3"
+    },
+    {
+      "from": "CMP-NOTIFY",
+      "to": "CMP-ORDER",
+      "type": "subscribes",
+      "evidence": "SRS 3.6/3.7"
+    },
+    {
+      "from": "CMP-NOTIFY",
+      "to": "CMP-CELL",
+      "type": "subscribes",
+      "evidence": "SRS 3.6/3.7"
+    },
+    {
+      "from": "CMP-NOTIFY",
+      "to": "CMP-PAY",
+      "type": "subscribes",
+      "evidence": "SRS 3.6/3.7"
+    },
+    {
+      "from": "CMP-LOG",
+      "to": "CMP-ORDER",
+      "type": "subscribes",
+      "evidence": "SRS 3.6/3.7"
+    },
+    {
+      "from": "CMP-LOG",
+      "to": "CMP-CELL",
+      "type": "subscribes",
+      "evidence": "SRS 3.6/3.7"
+    },
+    {
+      "from": "CMP-LOG",
+      "to": "CMP-PAY",
+      "type": "subscribes",
+      "evidence": "SRS 3.6/3.7"
+    },
+    {
+      "from": "CMP-LOG",
+      "to": "CMP-USER",
+      "type": "subscribes",
+      "evidence": "SRS 3.6/3.7"
+    },
+    {
+      "from": "C-MOD-001",
+      "to": "CMP-ORDER",
+      "type": "constrains",
+      "evidence": "SRS 5"
+    },
+    {
+      "from": "C-MOD-002",
+      "to": "CMP-CELL",
+      "type": "constrains",
+      "evidence": "SRS 5"
+    },
+    {
+      "from": "C-MOD-003",
+      "to": "CMP-LOG",
+      "type": "constrains",
+      "evidence": "SRS 4"
+    },
+    {
+      "from": "C-CODE-003",
+      "to": "CMP-ORDER",
+      "type": "constrains",
+      "evidence": "SRS 4"
+    },
+    {
+      "from": "C-CODE-004",
+      "to": "CMP-PAY",
+      "type": "constrains",
+      "evidence": "人工补充（行业惯例）"
+    }
+  ]
+}

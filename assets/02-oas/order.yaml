@@ -1,0 +1,115 @@
+openapi: 3.0.3
+info:
+  title: OrderService API
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+tags:
+  - name: OrderService
+    x-mod-id: M-ORDER
+paths:
+  /api/order/v1/pickup:
+    post:
+      tags: [OrderService]
+      summary: 取件
+      operationId: pickup
+      x-api-id: OAS-ORDER-001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PickupRequest'
+      responses:
+        '200':
+          description: 取件成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PickupResult'
+        '400':
+          description: 取件码无效
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 格口状态冲突
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/order/v1/dropoff:
+    post:
+      tags: [OrderService]
+      summary: 投递
+      operationId: dropoff
+      x-api-id: OAS-ORDER-002
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DropoffRequest'
+      responses:
+        '200':
+          description: 投递成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DropoffResult'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  parameters:
+    PickupCode:
+      name: pickupCode
+      in: query
+      required: true
+      schema: { type: string, pattern: '^[0-9]{6}$' }
+  responses:
+    BadRequest:
+      description: 请求错误
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+    PickupRequest:
+      type: object
+      required: [pickupCode]
+      properties:
+        pickupCode: { type: string, pattern: '^[0-9]{6}$' }
+    PickupResult:
+      type: object
+      required: [orderId, lockerCode, pickupTime]
+      properties:
+        orderId: { type: string }
+        lockerCode: { type: string }
+        pickupTime: { type: string, format: date-time }
+        overdueFee: { type: number, nullable: true }
+    DropoffRequest:
+      type: object
+      required: [courierId, lockerCode]
+      properties:
+        courierId: { type: string }
+        lockerCode: { type: string }
+    DropoffResult:
+      type: object
+      required: [orderId, pickupCode]
+      properties:
+        orderId: { type: string }
+        pickupCode: { type: string, pattern: '^[0-9]{6}$' }
+security: []
+externalDocs:
+  url: https://example.com/docs/order
