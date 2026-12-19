@@ -1,0 +1,36 @@
+{
+  "skill": "effectiveness-check",
+  "blockers": 3,
+  "major": 1,
+  "minor": 0,
+  "findings": [
+    {
+      "id": "EFF-001",
+      "severity": "Blocker",
+      "artifact": "C-ARCH-003",
+      "evidence": "规则缺少必须/禁止/允许/只能操作词，无法判定",
+      "suggestion": "使用明确操作词改写规则"
+    },
+    {
+      "id": "EFF-002",
+      "severity": "Blocker",
+      "artifact": "C-ARCH-003",
+      "evidence": "规则命中模糊词：建议、尽量；原文：所有金额计算建议尽量降低复杂度",
+      "suggestion": "删除模糊词并给出可量化/可检查的判定条件"
+    },
+    {
+      "id": "EFF-003",
+      "severity": "Blocker",
+      "artifact": "C-ARCH-003",
+      "evidence": "缺少 check_method",
+      "suggestion": "补充静态扫描/正则/CodeGraph/单元测试等可复查方法"
+    },
+    {
+      "id": "EFF-004",
+      "severity": "Major",
+      "artifact": "C-ARCH-003",
+      "evidence": "ASD 与 TLCD 同名规则内容不一致",
+      "suggestion": "同步或重新生成 TLCD"
+    }
+  ]
+}

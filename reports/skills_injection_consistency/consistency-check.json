@@ -1,0 +1,15 @@
+{
+  "skill": "consistency-check",
+  "blockers": 0,
+  "major": 1,
+  "minor": 0,
+  "findings": [
+    {
+      "id": "CONS-001",
+      "severity": "Major",
+      "artifact": "CMP-ORDER -> CMP-CELL (depends_on)",
+      "evidence": "知识图谱存在模块关系，但 DTS_edges.csv 缺少对应边",
+      "suggestion": "恢复 DTS 边或同步图谱并重跑门禁"
+    }
+  ]
+}

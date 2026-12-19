@@ -1,0 +1,7 @@
+module_id,kg_id,name,scope,responsibility,source
+M-USER,CMP-USER,用户与权限模块,user,管理用户、角色与认证授权,FR-009
+M-CELL,CMP-CELL,格口模块,cell,管理格口物理状态与开锁指令,FR-004;FR-005
+M-ORDER,CMP-ORDER,订单模块,order,编排取件与投递流程并维护订单状态,FR-001;FR-003;FR-010
+M-PAY,CMP-PAY,支付模块,pay,计算超时费用并处理支付流水,FR-002
+M-NOTIFY,CMP-NOTIFY,通知模块,notify,通过事件订阅异步发送短信与推送,FR-006
+M-LOG,CMP-LOG,日志与统计模块,log,追加审计日志并提供统计查询,FR-007;FR-008

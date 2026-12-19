@@ -1,0 +1,29 @@
+{
+  "skill": "completeness-check",
+  "blockers": 0,
+  "major": 0,
+  "minor": 3,
+  "findings": [
+    {
+      "id": "COMP-001",
+      "severity": "Minor",
+      "artifact": "FR-002",
+      "evidence": "接口 IF-PAY-QUOTE;IF-PAY-CHARGE 已在图谱/RTM 定义，但未出现在 assets/02-oas 三份契约中",
+      "suggestion": "在 docs/reuse-guide.md 限制章节明确 OAS 覆盖边界，或补充对应 OAS 文件"
+    },
+    {
+      "id": "COMP-002",
+      "severity": "Minor",
+      "artifact": "FR-007",
+      "evidence": "接口 IF-LOG-QUERY 已在图谱/RTM 定义，但未出现在 assets/02-oas 三份契约中",
+      "suggestion": "在 docs/reuse-guide.md 限制章节明确 OAS 覆盖边界，或补充对应 OAS 文件"
+    },
+    {
+      "id": "COMP-003",
+      "severity": "Minor",
+      "artifact": "FR-009",
+      "evidence": "接口 IF-USER-AUTH 已在图谱/RTM 定义，但未出现在 assets/02-oas 三份契约中",
+      "suggestion": "在 docs/reuse-guide.md 限制章节明确 OAS 覆盖边界，或补充对应 OAS 文件"
+    }
+  ]
+}

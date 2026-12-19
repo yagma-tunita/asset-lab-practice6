@@ -1,0 +1,216 @@
+{
+  "version": "v1.0.0",
+  "file_count": 42,
+  "files": [
+    {
+      "path": ".github/workflows/design-gate.yml",
+      "sha256": "1bd6f6360599f94955cab5955a0ee5100768712549250680226e85b8e42324cf",
+      "bytes": 1089
+    },
+    {
+      "path": "assets/01-code/README.md",
+      "sha256": "bee41b85388a20798881fa0d04547ab92a49d08453d6036940b8421f4d6cac16",
+      "bytes": 2613
+    },
+    {
+      "path": "assets/01-code/src/main/java/com/locker/application/CellService.java",
+      "sha256": "c925a56dfd7b120be0f766686ab678288901e47d7d79c81cdd2f4b80d3b35cf0",
+      "bytes": 138
+    },
+    {
+      "path": "assets/01-code/src/main/java/com/locker/application/NotificationService.java",
+      "sha256": "5f5f3853c0573d7989a5d53eaad8cd3bc025d890cf2eb72788174e95a05af5e4",
+      "bytes": 140
+    },
+    {
+      "path": "assets/01-code/src/main/java/com/locker/application/OrderService.java",
+      "sha256": "c3bf948acd209e6b5e67717569e775cabe8840840675f5f5ed3e98a47fb27bbb",
+      "bytes": 168
+    },
+    {
+      "path": "assets/01-code/src/main/java/com/locker/application/OrderServiceImpl.java",
+      "sha256": "74d72739595774c683daf86a75214821a286ebc4b2262c5ec14126e3aaeb279b",
+      "bytes": 1041
+    },
+    {
+      "path": "assets/01-code/src/main/java/com/locker/domain/LockerCell.java",
+      "sha256": "212b3bec9fcd188722e0825708754583353d14c34c85941dcbd7247c244b6ad6",
+      "bytes": 392
+    },
+    {
+      "path": "assets/01-code/src/main/java/com/locker/domain/PickupOrder.java",
+      "sha256": "c61cd9e865e0a48f73aaed00b78de59d3ac84e8bdfc6fa1e9185a552b0e217da",
+      "bytes": 384
+    },
+    {
+      "path": "assets/01-code/src/main/java/com/locker/infrastructure/InMemoryLockerRepository.java",
+      "sha256": "93e0d9162d00cfb443b8845ec0a3ac5d622682fc192a2146817855b1c2b67a2b",
+      "bytes": 218
+    },
+    {
+      "path": "assets/01-code/src/main/java/com/locker/presentation/CellController.java",
+      "sha256": "4cf14310151c9799f00248035c28ccf5f58b14babe76d618a3aee3f15c1dd886",
+      "bytes": 440
+    },
+    {
+      "path": "assets/01-code/src/main/java/com/locker/presentation/NotificationController.java",
+      "sha256": "62828f61b48e2fc0faf32097752e399e32bcc78590e1626e9c74a84b50a78148",
+      "bytes": 499
+    },
+    {
+      "path": "assets/01-code/src/main/java/com/locker/presentation/OrderController.java",
+      "sha256": "da7d3bd780caa8c8e39907e132a9441b3e7430153024f1326e65284de0f2d849",
+      "bytes": 514
+    },
+    {
+      "path": "assets/02-oas/README.md",
+      "sha256": "b33f63d67cbfc69aeb7cd26f7f97e1c098763f0d8854b344ce3800c44a2cde26",
+      "bytes": 2083
+    },
+    {
+      "path": "assets/02-oas/cell.yaml",
+      "sha256": "f11a48592d2c0c94d11f72e7974f0f074ea33800fb59debb6a993e1d6fd76999",
+      "bytes": 2391
+    },
+    {
+      "path": "assets/02-oas/notification.yaml",
+      "sha256": "79652f4aa4493acd1f72759f96efd7690afde56befb6149fcdaf7ad6c5d5849b",
+      "bytes": 1482
+    },
+    {
+      "path": "assets/02-oas/order.yaml",
+      "sha256": "eadd225179fc9b861b6cbf6bb5d3172a3e40c3d358b73a4e3a02c8423f014bdf",
+      "bytes": 3143
+    },
+    {
+      "path": "assets/03-kg/README.md",
+      "sha256": "7a70a27859b79ac7e07c17cfcc0a442c2511bb72bfd7b1f6f4826cb66f698cf1",
+      "bytes": 1617
+    },
+    {
+      "path": "assets/03-kg/graph.json",
+      "sha256": "39d881e2f7659f95ab253320067788b1a898405375fd9399846e634299c0c22b",
+      "bytes": 12201
+    },
+    {
+      "path": "assets/04-skills/README.md",
+      "sha256": "bbb4895c5696bddb644c55e292daeea8438b5d55963eeb0a90979ae0442f0bc1",
+      "bytes": 2159
+    },
+    {
+      "path": "assets/04-skills/completeness-check/SKILL.md",
+      "sha256": "1b4ca06528b738e4ff2990598fbd93e556243add32372d9d79a252f781ce5da3",
+      "bytes": 6320
+    },
+    {
+      "path": "assets/04-skills/consistency-check/SKILL.md",
+      "sha256": "9176455eb84467b319a92dc85325facb32ef65cbcd7c2dae31ca76dd99ac152a",
+      "bytes": 5257
+    },
+    {
+      "path": "assets/04-skills/correctness-check/SKILL.md",
+      "sha256": "1f6bc79e71d88d3c3dd5d70f809b3f8711e6f0119c77f3264d415a655a969a8c",
+      "bytes": 4914
+    },
+    {
+      "path": "assets/04-skills/effectiveness-check/SKILL.md",
+      "sha256": "99d5c4838967784e35e84c86a73f8b7f6a56ad6144bb94e8d35512037fc7d5e1",
+      "bytes": 4704
+    },
+    {
+      "path": "assets/05-prompts/01-tlcd.md",
+      "sha256": "a2871cbae3575524882ceabc047c01e98d0c36d63853aceff2c61ad425f6ffc0",
+      "bytes": 1035
+    },
+    {
+      "path": "assets/05-prompts/02-oas.md",
+      "sha256": "c722b227a21ca40c40becb46ea31f60c096c98fbf1de61e88af1c371197c8a57",
+      "bytes": 1046
+    },
+    {
+      "path": "assets/05-prompts/03-generate.md",
+      "sha256": "80f7cab6e160c35150bedc7d8606942200b7e3036fc06f18f91bdb2fc86de152",
+      "bytes": 990
+    },
+    {
+      "path": "assets/05-prompts/04-tune.md",
+      "sha256": "ab3519efa75fa8434cdb6d85ac70e013df7059e13269e449d5b1410550b07e56",
+      "bytes": 714
+    },
+    {
+      "path": "assets/05-prompts/README.md",
+      "sha256": "15a56e7fad6f379ecd16f47f897ecab44da019f576deacac3ad9b725964616fb",
+      "bytes": 1564
+    },
+    {
+      "path": "assets/README.md",
+      "sha256": "3513c14589dcd673c334e66a9262ba9d3bdbaf08c45c58691559055d3471b4ae",
+      "bytes": 288
+    },
+    {
+      "path": "ci/verify.sh",
+      "sha256": "cd5215657ab3a6cfaf9b873e97e04a14c125fe83f79c5a0e671355780578f803",
+      "bytes": 1500
+    },
+    {
+      "path": "docs/adr/ADR-001.md",
+      "sha256": "14236e69e7420d7c54d3b9ef67b12a1acebb118a95d1b729ecedb80ebb45f725",
+      "bytes": 2369
+    },
+    {
+      "path": "docs/asset-inventory.md",
+      "sha256": "e6e22e2a77546fc8b26b242237351383ade0ed52810937500cc8f7ab9bf7b73f",
+      "bytes": 3336
+    },
+    {
+      "path": "docs/baseline/ASD_rules.csv",
+      "sha256": "fd8c65863d3f8cb6874259229f2b967393a4c87ef804b8980f19a824f077460d",
+      "bytes": 1731
+    },
+    {
+      "path": "docs/baseline/DTS_edges.csv",
+      "sha256": "263d25b28b5925c7ad0b4f9edc160a22459c692566bc68ed245eaf92e66d2dd4",
+      "bytes": 465
+    },
+    {
+      "path": "docs/baseline/MDS_modules.csv",
+      "sha256": "020752df4de796d5c9ff54add25115a43e30e87996937d911bacbfc564a13c73",
+      "bytes": 603
+    },
+    {
+      "path": "docs/baseline/RTM.csv",
+      "sha256": "40f0f4c50501723f100f51848b5214c753ad07a372a3ac9dff279ec588966798",
+      "bytes": 936
+    },
+    {
+      "path": "docs/baseline/SRS.md",
+      "sha256": "db0cb67257976081c5276dae97131ae442f8ab4d3d5c6614498ad9c670c7bac4",
+      "bytes": 4535
+    },
+    {
+      "path": "docs/ci-flow.md",
+      "sha256": "c21dcc2c820aafe507413a9d35cb9e81a056bc57c1a81efe3646e75b25feb889",
+      "bytes": 6452
+    },
+    {
+      "path": "docs/reuse-guide.md",
+      "sha256": "5d2c7393e7aea66ca629b19571517d78fd6c0541c07ad4a58111f80d02d259c7",
+      "bytes": 15123
+    },
+    {
+      "path": "docs/reuse-walkthrough.md",
+      "sha256": "cc17a379dd3cce4d29509e5b0d11f147d82782664129490ad02a06043b64cb0b",
+      "bytes": 2944
+    },
+    {
+      "path": "docs/self-assessment.md",
+      "sha256": "a462f47572b9e56705ac4b7834c98d54c700a19ea84bf1998fa23562734feae7",
+      "bytes": 7734
+    },
+    {
+      "path": "docs/tlcd/constraints.csv",
+      "sha256": "59fc216c83ed529c9990e03b8500c9b6d8f775481d8394457b4fe1ba80d5c24b",
+      "bytes": 1781
+    }
+  ]
+}

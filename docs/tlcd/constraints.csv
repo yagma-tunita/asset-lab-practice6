@@ -1,0 +1,11 @@
+constraint_id,level,service,category,rule,check_method,source
+C-ARCH-001,C-ARCH,global,依赖,Controller→Service→Repository 单向依赖，禁止反向与跨层穿透,CodeGraph/ArchUnit 依赖检查与人工评审,ADR-001
+C-ARCH-002,C-ARCH,NotificationService,依赖,通知类操作必须通过事件总线异步发送，禁止业务 Service 同步调用短信网关,CodeGraph 检查 Service 是否直接依赖短信网关,ADR-001
+C-ARCH-003,C-ARCH,PayService,数据,所有金额计算必须使用 BigDecimal，禁止 double/float 参与金额计算,静态扫描金额字段与算术运算类型,ADR-001
+C-MOD-001,C-MOD,OrderService,边界,订单只能通过格口模块接口读写格口状态，禁止订单模块直接 import LockerRepository 或执行 locker SQL,依赖分析与 SQL 文本扫描,ADR-001
+C-MOD-002,C-MOD,CellService,边界,只有格口模块可以变更格口状态，禁止其他模块直接更新格口状态,CodeGraph 写操作归属检查,ADR-001
+C-MOD-003,C-MOD,LogService,数据,日志写入后只能追加，禁止修改或删除历史日志,Repository 方法扫描与 SQL 审计,ADR-001
+C-CODE-001,C-CODE,global,规范,日期时间必须使用 ISO 8601 格式，禁止自定义日期格式,静态扫描 DateTimeFormatter 与样例校验,ADR-001
+C-CODE-002,C-CODE,global,规范,错误码必须采用系统码+模块码+场景码三段式，禁止裸数字错误码,正则校验错误码常量,ADR-001
+C-CODE-003,C-CODE,OrderService,业务,取件码必须为六位数字且生成后 24 小时内有效，禁止复用旧码或过期取件,正则校验与时间窗单元测试,ADR-001
+C-CODE-004,C-CODE,PayService,业务,同一支付流水重复回调只能生效一次，禁止重复记账,幂等键单元测试与回调重放测试,ADR-001

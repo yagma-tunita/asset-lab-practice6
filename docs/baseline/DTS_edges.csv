@@ -1,0 +1,11 @@
+edge_id,from_module,to_module,type,source
+E-001,M-ORDER,M-USER,depends_on,FR-001;FR-010
+E-002,M-ORDER,M-CELL,depends_on,FR-001;FR-003;FR-005
+E-003,M-ORDER,M-PAY,depends_on,FR-002
+E-004,M-NOTIFY,M-ORDER,subscribes,FR-006
+E-005,M-NOTIFY,M-CELL,subscribes,FR-006
+E-006,M-NOTIFY,M-PAY,subscribes,FR-006
+E-007,M-LOG,M-ORDER,subscribes,FR-007;FR-008
+E-008,M-LOG,M-CELL,subscribes,FR-007
+E-009,M-LOG,M-PAY,subscribes,FR-007
+E-010,M-LOG,M-USER,subscribes,FR-007

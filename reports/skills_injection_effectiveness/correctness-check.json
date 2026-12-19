@@ -1,0 +1,15 @@
+{
+  "skill": "correctness-check",
+  "blockers": 0,
+  "major": 1,
+  "minor": 0,
+  "findings": [
+    {
+      "id": "CORR-001",
+      "severity": "Major",
+      "artifact": "C-ARCH-003",
+      "evidence": "TLCD 与 ASD 的 rule 文本不一致",
+      "suggestion": "统一 rule 文本或重新生成 TLCD"
+    }
+  ]
+}

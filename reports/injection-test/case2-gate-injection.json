@@ -1,0 +1,79 @@
+{
+  "version": "v1.0",
+  "skills": [
+    "completeness-check",
+    "correctness-check",
+    "consistency-check",
+    "effectiveness-check"
+  ],
+  "missing_skills": [],
+  "blockers": 3,
+  "major": 2,
+  "minor": 3,
+  "findings": [
+    {
+      "id": "COMP-001",
+      "severity": "Minor",
+      "artifact": "FR-002",
+      "evidence": "接口 IF-PAY-QUOTE;IF-PAY-CHARGE 已在图谱/RTM 定义，但未出现在 assets/02-oas 三份契约中",
+      "suggestion": "在 docs/reuse-guide.md 限制章节明确 OAS 覆盖边界，或补充对应 OAS 文件",
+      "skill": "completeness-check"
+    },
+    {
+      "id": "COMP-002",
+      "severity": "Minor",
+      "artifact": "FR-007",
+      "evidence": "接口 IF-LOG-QUERY 已在图谱/RTM 定义，但未出现在 assets/02-oas 三份契约中",
+      "suggestion": "在 docs/reuse-guide.md 限制章节明确 OAS 覆盖边界，或补充对应 OAS 文件",
+      "skill": "completeness-check"
+    },
+    {
+      "id": "COMP-003",
+      "severity": "Minor",
+      "artifact": "FR-009",
+      "evidence": "接口 IF-USER-AUTH 已在图谱/RTM 定义，但未出现在 assets/02-oas 三份契约中",
+      "suggestion": "在 docs/reuse-guide.md 限制章节明确 OAS 覆盖边界，或补充对应 OAS 文件",
+      "skill": "completeness-check"
+    },
+    {
+      "id": "CORR-001",
+      "severity": "Major",
+      "artifact": "C-ARCH-003",
+      "evidence": "TLCD 与 ASD 的 rule 文本不一致",
+      "suggestion": "统一 rule 文本或重新生成 TLCD",
+      "skill": "correctness-check"
+    },
+    {
+      "id": "EFF-001",
+      "severity": "Blocker",
+      "artifact": "C-ARCH-003",
+      "evidence": "规则缺少必须/禁止/允许/只能操作词，无法判定",
+      "suggestion": "使用明确操作词改写规则",
+      "skill": "effectiveness-check"
+    },
+    {
+      "id": "EFF-002",
+      "severity": "Blocker",
+      "artifact": "C-ARCH-003",
+      "evidence": "规则命中模糊词：建议、尽量；原文：所有金额计算建议尽量降低复杂度",
+      "suggestion": "删除模糊词并给出可量化/可检查的判定条件",
+      "skill": "effectiveness-check"
+    },
+    {
+      "id": "EFF-003",
+      "severity": "Blocker",
+      "artifact": "C-ARCH-003",
+      "evidence": "缺少 check_method",
+      "suggestion": "补充静态扫描/正则/CodeGraph/单元测试等可复查方法",
+      "skill": "effectiveness-check"
+    },
+    {
+      "id": "EFF-004",
+      "severity": "Major",
+      "artifact": "C-ARCH-003",
+      "evidence": "ASD 与 TLCD 同名规则内容不一致",
+      "suggestion": "同步或重新生成 TLCD",
+      "skill": "effectiveness-check"
+    }
+  ]
+}
