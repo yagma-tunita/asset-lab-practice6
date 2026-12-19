@@ -189,13 +189,13 @@
     },
     {
       "path": "docs/ci-flow.md",
-      "sha256": "fcede7920648b89faca16452ca209067e4ad67dff945e8a1f42f7ff68f95c823",
-      "bytes": 6545
+      "sha256": "f53dc397b4dc06c3d71fe39587481e86878e1957a7286832dc2062bf4398b2f0",
+      "bytes": 7063
     },
     {
       "path": "docs/reuse-guide.md",
-      "sha256": "4cc78229c1766b4aa59d52cc4d9e4d5800ef993b517095df34d6cac63962b661",
-      "bytes": 15671
+      "sha256": "eea1402742e3c7118be1f07665016aef5d96419d0886508979f4e652929249f4",
+      "bytes": 15884
     },
     {
       "path": "docs/reuse-walkthrough.md",
@@ -204,8 +204,8 @@
     },
     {
       "path": "docs/self-assessment.md",
-      "sha256": "35e540e4eb4976adb1b3c04234afb31884218594f63d6ec50b5e3bce91384aca",
-      "bytes": 8409
+      "sha256": "2183a6c8c77048dd8b1449e885584708e244719df6a5a1fa32e8a0dcc4d5aba0",
+      "bytes": 8913
     },
     {
       "path": "docs/tlcd/constraints.csv",

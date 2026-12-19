@@ -91,3 +91,5 @@ python tools/check_assets.py .
 
 `.github/workflows/design-gate.yml` 包含：checkout → setup-node 24 → setup-python 3.11 → pip install pyyaml → npm install -g @deepseek-ai/dsh@0.3.0-rc.4 → `bash ci/verify.sh`（env 注入 Secrets）→ upload-artifact（gate.json、manifest、skills 报告）。`ci/verify.sh` 在检测到 `dsh` 时运行 headless；本机已安装 dsh 0.3.0-rc.4 并实测 headless 路径 exit 0；无 dsh 的本地环境使用离线审计器，保持与 SKILL.md 判定规则一致。
 
+**GitHub Actions 在线实测结果：** private 仓库 `yagma-tunita/asset-lab-practice6` 的 `design-gate` 运行 run `50451712822`（commit `bf71c51`）结论 **success**：Node 24 安装 dsh@0.3.0-rc.4 成功，`bash ci/verify.sh` 走 headless 路径，gate `blockers=0 major=0 minor=0`，manifest 42 files，`check_assets` 自评 100，artifact 上传成功。首次运行 run `50451599375` 因 Node 22 + 未锁定 dsh 版本导致 npm ETARGET 失败，已修复并复测。证据见 `reports/github-actions/`。
+

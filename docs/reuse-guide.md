@@ -118,7 +118,7 @@ rg -n "locker|OrderService|CellService|NotificationService|快递柜|/api/order"
 3. 代码资产是四层参考骨架，不含 Spring Boot 启动类、数据库迁移、事务、真实支付/短信网关与安全加固；生产复用必须补齐实现、单元/集成测试与安全评审。
 4. OAS 仅覆盖 order/cell/notification 三个对外核心服务；payment/log/user 内部接口已通过 `graph.json` 的 `exposure=internal` 明确为非对外契约边界，completeness-check 按 exposure 判定后不产生 finding；若需对外服务必须补充契约并将 exposure 改为 external。
 5. 知识图谱与 RTM 是静态追溯资产，不自动等价于运行时调用链；跨语言/多仓库项目需扩展 grammar、路径映射与独立扫描。
-6. 技能与工具未在真实 GitHub Runner 与模型凭据环境下执行本轮本地验证；CI 配置需在课堂/团队仓库中实际触发一次并归档运行日志。
+6. 技能与工具已在真实 GitHub Actions Runner 与模型凭据下实测：private 仓库 `yagma-tunita/asset-lab-practice6` 的 run `50451712822` 结论 success（Node 24、dsh@0.3.0-rc.4、Secrets 注入 Key）；证据归档于 `reports/github-actions/`（artifact、job 日志、运行摘要）。首次在线运行因 Node 22 + 未锁定 dsh 版本失败，已修复并复测。
 7. 复用后必须重新生成 manifest 与 zip，任何手改 manifest 或跳过 `check_assets` 的操作都会导致发布包不可复现。
 
 ## 8. 新项目走查记录（复现记录）

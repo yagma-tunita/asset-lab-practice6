@@ -97,5 +97,19 @@ REUSE_TEST_OK=True
 ## 6. 未执行项与限制
 
 1. 已实际安装 dsh 0.3.0-rc.4 并运行 headless 与 `ci/verify.sh`（退出码 0，见 `reports/dsh-headless-run.md`）；`ci/verify.sh` 的 headless 按 AGENTS.md 命令执行离线审计器，直接 headless 提示词亦由模型读取 SKILL.md 并写出相同 JSON。
-2. 未实际触发 GitHub Actions Runner（无公共仓库推送/Secrets）；workflow 经静态检查与本地 verify.sh（含 dsh headless 路径）验证，需在课堂配置 Secret 后触发一次。
+2. GitHub Actions 在线运行已完成：private 仓库 `yagma-tunita/asset-lab-practice6` 初次运行 run 50451599375 因 Node 22 + 未锁定 dsh 版本失败（npm ETARGET）；修复为 Node 24 + dsh@0.3.0-rc.4 后 run 50451712822 结论 success，artifact 与 job 日志已归档到 `reports/github-actions/`。仓库保持 private，未公开到公共仓库。
 3. 未进行真实浏览器/运行时业务流程测试；代码为四层骨架，不含 Spring/DB/网关实现。OAS 仅覆盖三个对外核心服务，内部接口通过 exposure=internal 明确边界，不产生 finding。
+
+
+## 7. GitHub Actions 在线运行
+
+- 仓库：`yagma-tunita/asset-lab-practice6`（private）
+- 工作流：`.github/workflows/design-gate.yml`（design-gate，Node 24 + Python 3.11 + pyyaml + dsh@0.3.0-rc.4 + Secrets + upload-artifact）
+- Secret：`DEEPSEEK_API_KEY` 通过 GitHub Actions Secrets API 使用仓库公钥加密写入；未写入 Git/日志/artifact（日志中显示 `DEEPSEEK_API_KEY: ***`）
+- 首次运行 `50451599375`（commit `73ea712`）：失败于 `npm install -g @deepseek-ai/dsh`，npm `ETARGET`（`@deepseek-ai/dsh@*` 不能匹配 prerelease；Node 22 亦不满足引擎要求）
+- 修复：workflow 改为 `node-version: 24`，锁定 `npm install -g @deepseek-ai/dsh@0.3.0-rc.4`
+- 成功运行 `50451712822`（commit `bf71c5144584c5be5eb0ec880dc1192462d7c1b3`）：结论 **success**
+  - 步骤：checkout success；setup-node 24 success；setup-python 3.11 success；pip pyyaml success；npm install dsh@0.3.0-rc.4 success；`bash ci/verify.sh` success；upload-artifact success
+  - 关键输出：`[verify] running dsh headless skills`；gate `blockers=0 major=0 minor=0`；manifest v1.0.0 42 files；check_assets 0 错误/0 警告/自评分 100；`[verify] PASS: gate blockers=0 and assets self-check OK`
+  - 证据：`reports/github-actions/design-gate-evidence.zip`（6933 字节 artifact）、`verify-job-log.txt`、`github-actions-run.json`、`README.md`
+- 链接：https://github.com/yagma-tunita/asset-lab-practice6/actions/runs/50451712822
